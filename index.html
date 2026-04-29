@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tathagat Harsh — Data Analyst & Developer</title>
+    <meta property="og:title" content="Tathagat Harsh — Data Analyst & Developer" />
+    <meta property="og:description" content="Portfolio of Tathagat Harsh — turning raw data into business decisions." />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A0A0F',
+                        secondary: '#111118',
+                        accent: {
+                            blue: '#1A56A0',
+                            cyan: '#06B6D4',
+                            purple: '#7C3AED'
+                        },
+                        text: {
+                            primary: '#F0F0F5',
+                            secondary: '#9CA3AF',
+                            muted: '#4B5563'
+                        },
+                        border: '#1F2937'
+                    },
+                    fontFamily: {
+                        heading: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.5' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #0A0A0F;
+            color: #F0F0F5;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(17, 17, 24, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #1F2937;
+        }
+        
+        .glass-nav {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-nav.scrolled {
+            border-bottom-color: #1F2937;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #1A56A0, #06B6D4, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .bg-gradient-accent {
+            background: linear-gradient(135deg, #1A56A0, #06B6D4, #7C3AED);
+        }
+
+        .hover-glow {
+            transition: all 0.3s ease;
+        }
+        .hover-glow:hover {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+            transform: translateY(-6px);
+            border-color: rgba(6, 182, 212, 0.4);
+        }
+        
+        .btn-glow {
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(26, 86, 160, 0.5);
+            transform: scale(1.05);
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4B5563;
+        }
+        
+        .typewriter-text::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+            color: #06B6D4;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #F0F0F5;
+        }
+        .nav-link.active {
+            color: #06B6D4;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: #06B6D4;
+        }
+        
+        .skill-bar-fill {
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+
+        /* Timeline styles */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: #1F2937;
+            transform: translateX(-50%);
+        }
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 16px;
+                transform: none;
+            }
+        }
+        
+        /* Floating Avatar Animation */
+        .float-slow {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-accent-cyan selection:text-primary">
+
+    <!-- 1. NAVBAR -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 glass-nav py-4 px-6 md:px-12 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="text-2xl font-heading font-bold text-accent-blue tracking-tighter hover:text-accent-cyan transition-colors">
+                TH.
+            </a>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-text-secondary">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#achievements" class="nav-link">Achievements</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-text-primary focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Nav Drawer -->
+        <div id="mobile-menu" class="fixed inset-0 bg-primary/95 backdrop-blur-md z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col pt-24 px-8 space-y-6 text-lg font-medium">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-text-primary focus:outline-none">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#home" class="mobile-link text-text-primary hover:text-accent-cyan">Home</a>
+            <a href="#about" class="mobile-link text-text-secondary hover:text-accent-cyan">About</a>
+            <a href="#projects" class="mobile-link text-text-secondary hover:text-accent-cyan">Projects</a>
+            <a href="#skills" class="mobile-link text-text-secondary hover:text-accent-cyan">Skills</a>
+            <a href="#experience" class="mobile-link text-text-secondary hover:text-accent-cyan">Experience</a>
+            <a href="#achievements" class="mobile-link text-text-secondary hover:text-accent-cyan">Achievements</a>
+            <a href="#contact" class="mobile-link text-text-secondary hover:text-accent-cyan">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Social Sidebar (Desktop) -->
+    <div class="hidden lg:flex fixed left-8 bottom-0 flex-col items-center space-y-6 z-40 after:content-[''] after:w-[1px] after:h-24 after:bg-border after:block">
+        <a href="https://github.com/TathagatHarsh" target="_blank" class="text-text-secondary hover:text-accent-cyan transition-colors hover:-translate-y-1 transform duration-300">
+            <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/tathagat-harsh/" target="_blank" class="text-text-secondary hover:text-accent-blue transition-colors hover:-translate-y-1 transform duration-300">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+        <a href="#" target="_blank" class="text-text-secondary hover:text-accent-purple transition-colors hover:-translate-y-1 transform duration-300">
+            <i data-lucide="code-2" class="w-5 h-5"></i>
+        </a>
+        <a href="mailto:tathagat.harsh2024@nst.rishihood.edu.in" class="text-text-secondary hover:text-accent-cyan transition-colors hover:-translate-y-1 transform duration-300">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+        </a>
+    </div>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-pattern px-6 pt-20">
+        <!-- Background Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-accent-blue rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob"></div>
+        <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-accent-purple rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-1/4 left-1/2 w-72 h-72 bg-accent-cyan rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob" style="animation-delay: 4s;"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-border bg-secondary/50 backdrop-blur-sm mb-6 animate-[fadeInUp_0.8s_ease-out_forwards]">
+                <span class="font-mono text-sm text-text-muted">&lt; Hello, World /&gt;</span>
+            </div>
+            
+            <h1 class="font-heading text-[clamp(3rem,8vw,6rem)] font-bold tracking-tight leading-tight mb-4 animate-[fadeInUp_0.8s_ease-out_0.2s_forwards] opacity-0">
+                <span class="text-gradient">TATHAGAT HARSH</span>
+            </h1>
+            
+            <h2 class="text-xl md:text-3xl font-medium text-text-secondary mb-6 h-10 animate-[fadeInUp_0.8s_ease-out_0.4s_forwards] opacity-0">
+                I am a <span id="typewriter" class="text-text-primary font-semibold typewriter-text"></span>
+            </h2>
+            
+            <p class="max-w-2xl text-lg text-text-secondary mb-10 animate-[fadeInUp_0.8s_ease-out_0.6s_forwards] opacity-0">
+                Turning raw data into decisions. Building systems that scale.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-16 animate-[fadeInUp_0.8s_ease-out_0.8s_forwards] opacity-0">
+                <a href="#projects" class="btn-glow px-8 py-3 rounded-lg bg-accent-blue text-white font-medium flex items-center space-x-2">
+                    <span>View My Work</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="/Tathagat_Harsh_Resume.pdf" target="_blank" class="px-8 py-3 rounded-lg border border-border text-text-primary hover:bg-border/50 transition-colors font-medium flex items-center space-x-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Download Resume</span>
+                </a>
+            </div>
+            
+            <!-- Stats Row -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl animate-[fadeInUp_0.8s_ease-out_1s_forwards] opacity-0">
+                <div class="glass-card p-6 rounded-xl text-center">
+                    <h3 class="text-3xl font-heading font-bold text-accent-cyan mb-1 counter" data-target="13000">0</h3>
+                    <p class="text-sm text-text-muted font-medium uppercase tracking-wider">SKUs Analyzed</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center">
+                    <h3 class="text-3xl font-heading font-bold text-accent-purple mb-1 counter" data-target="116000" data-suffix="K+">0</h3>
+                    <p class="text-sm text-text-muted font-medium uppercase tracking-wider">Orders Processed</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center">
+                    <h3 class="text-3xl font-heading font-bold text-accent-blue mb-1 counter" data-target="10000">0</h3>
+                    <p class="text-sm text-text-muted font-medium uppercase tracking-wider">Records Cleaned</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll hint -->
+        <a href="#about" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-text-muted hover:text-accent-cyan transition-colors animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </a>
+    </section>
+
+    <!-- 3. ABOUT SECTION -->
+    <section id="about" class="py-24 px-6 md:px-12 bg-secondary">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
+                
+                <!-- Left: Avatar -->
+                <div class="lg:col-span-2 relative flex justify-center animate-on-scroll">
+                    <!-- Glow ring -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-accent-blue to-accent-purple rounded-full blur-3xl opacity-20 animate-pulse-glow"></div>
+                    
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 float-slow">
+                        <!-- Custom wrapper for image to match "glass card" look -->
+                        <div class="w-full h-full rounded-2xl glass-card overflow-hidden border border-border/50 relative p-2 z-10 shadow-2xl">
+                            <img src="photo.jpeg" alt="Tathagat Harsh" class="w-full h-full object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        
+                        <!-- Orbiting Badges -->
+                        <div class="absolute -top-6 -left-6 bg-secondary border border-border p-3 rounded-xl shadow-lg z-20 flex items-center space-x-2 animate-bounce" style="animation-delay: 0.2s; animation-duration: 4s;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Tableau_Logo.png" alt="Tableau" class="w-6 h-6 object-contain">
+                            <span class="text-xs font-mono">Tableau</span>
+                        </div>
+                        <div class="absolute top-1/2 -right-10 bg-secondary border border-border p-3 rounded-xl shadow-lg z-20 flex items-center space-x-2 animate-bounce" style="animation-delay: 1.5s; animation-duration: 5s;">
+                            <i data-lucide="database" class="w-5 h-5 text-accent-blue"></i>
+                            <span class="text-xs font-mono">SQL</span>
+                        </div>
+                        <div class="absolute -bottom-4 left-1/4 bg-secondary border border-border p-3 rounded-xl shadow-lg z-20 flex items-center space-x-2 animate-bounce" style="animation-delay: 0.8s; animation-duration: 4.5s;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python" class="w-5 h-5 object-contain">
+                            <span class="text-xs font-mono">Python</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Text Content -->
+                <div class="lg:col-span-3 space-y-6 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-text-primary">I turn messy data into clear decisions.</h2>
+                    
+                    <div class="space-y-4 text-text-secondary leading-relaxed">
+                        <p>
+                            Data Analyst and full-stack developer studying B.Tech in Artificial Intelligence at Newton School of Technology, Rishihood University (2024–2028). I build end-to-end data pipelines — from raw ingestion and statistical validation through to interactive Tableau dashboards that non-technical stakeholders can actually use. 
+                        </p>
+                        <p>
+                            My work spans 13,000+ SKUs in quick commerce, 116K+ Amazon orders, and 10,000 UK road accident records — always asking: <em class="text-text-primary">what does this data actually mean for the business?</em>
+                        </p>
+                        <p>
+                            On the engineering side, I build full-stack apps with the MERN stack and integrate AI/LLM solutions into real products. I competed as a finalist at Google Cloud Agentic AI Day 2025, where my team shipped an AI-powered personal finance assistant in 30 hours.
+                        </p>
+                    </div>
+                    
+                    <!-- Quick Facts -->
+                    <div class="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3 text-sm text-text-secondary">
+                            <div class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-accent-cyan">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <span>Sonipat, Haryana, India</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-sm text-text-secondary">
+                            <div class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-accent-purple">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <span>B.Tech AI (2024–2028)</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-sm text-text-secondary">
+                            <div class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-accent-blue">
+                                <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+                            </div>
+                            <span>GPA: 7.55 / 10.0</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-sm text-text-secondary">
+                            <div class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-green-400">
+                                <i data-lucide="code" class="w-5 h-5"></i>
+                            </div>
+                            <span>100+ DSA problems solved</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-sm text-text-secondary sm:col-span-2">
+                            <div class="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-yellow-400">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <span>Google Cloud Hackathon Finalist</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROJECTS SECTION -->
+    <section id="projects" class="py-24 px-6 md:px-12 bg-primary">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16 animate-on-scroll">
+                <h2 class="text-4xl font-heading font-bold mb-4">Things I've Built & Analyzed</h2>
+                <p class="text-xl text-text-secondary">Every project starts with a question. These are my answers.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project Card 1 -->
+                <div class="glass-card rounded-2xl p-8 hover-glow flex flex-col h-full animate-on-scroll relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-400 to-accent-blue opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-green-500/10 text-green-400 border border-green-500/20">Python</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-green-500/10 text-green-400 border border-green-500/20">pandas</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-accent-blue/10 text-accent-blue border border-accent-blue/20">Tableau</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-accent-purple/10 text-accent-purple border border-accent-purple/20">Statistics</span>
+                        </div>
+                        <span class="text-xs font-medium text-text-muted whitespace-nowrap ml-4">April 2026</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-heading font-bold mb-3">The Unplanned Basket</h3>
+                    <p class="text-text-secondary mb-6 line-clamp-3">Quantified impulse-driven purchasing behavior across 13,000+ Blinkit SKUs in India's quick-commerce ecosystem using a composite scoring model and rigorous statistical testing.</p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-6 text-sm font-semibold text-text-primary">
+                        <div class="flex flex-col">
+                            <span class="text-accent-cyan text-lg">13,000+</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">SKUs</span>
+                        </div>
+                        <div class="flex flex-col border-l border-border pl-4">
+                            <span class="text-accent-cyan text-lg">10</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Cities</span>
+                        </div>
+                        <div class="flex flex-col border-l border-border pl-4">
+                            <span class="text-accent-cyan text-lg">~21.6%</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Impulse Rev</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-2 text-sm text-text-secondary mb-8 flex-grow">
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Built end-to-end Python pipeline: cleaning → feature engineering → KPI computation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Developed composite impulse scoring model using pack size, perishability, etc.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Ran Welch t-test, ANOVA, Mann-Whitney U to validate pricing premiums</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="https://github.com/Arya756/DVA_Capstone2_C_G19" target="_blank" class="mt-auto inline-flex items-center space-x-2 text-sm font-medium text-text-primary hover:text-accent-cyan transition-colors">
+                        <span>View on GitHub</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="glass-card rounded-2xl p-8 hover-glow flex flex-col h-full animate-on-scroll relative overflow-hidden group" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent-blue to-accent-purple opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-accent-blue/10 text-accent-blue border border-accent-blue/20">Tableau</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">EDA</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-pink-500/10 text-pink-400 border border-pink-500/20">Visualization</span>
+                        </div>
+                        <span class="text-xs font-medium text-text-muted whitespace-nowrap ml-4">April 2026</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-heading font-bold mb-3">Netflix Content Analytics Dashboard</h3>
+                    <p class="text-text-secondary mb-6 line-clamp-3">Interactive Tableau dashboard analyzing Netflix's global content dataset — genre distribution, content growth trends, and regional availability patterns.</p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-6 text-sm font-semibold text-text-primary">
+                        <div class="flex flex-col">
+                            <span class="text-accent-blue text-lg">Global</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Dataset</span>
+                        </div>
+                        <div class="flex flex-col border-l border-border pl-4">
+                            <span class="text-accent-blue text-lg">Multi-genre</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Analysis</span>
+                        </div>
+                        <div class="flex flex-col border-l border-border pl-4">
+                            <span class="text-accent-blue text-lg">Dynamic</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Filters</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-2 text-sm text-text-secondary mb-8 flex-grow">
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Cleaned and standardised raw data across ratings, genres, and release-year fields</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Surfaced trends in content expansion pace and top-performing genres</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Enabled user-driven filtering for non-technical stakeholder exploration</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="https://github.com/TathagatHarsh/netflix-dashboard" target="_blank" class="mt-auto inline-flex items-center space-x-2 text-sm font-medium text-text-primary hover:text-accent-blue transition-colors">
+                        <span>View on GitHub</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Project Card 3 -->
+                <div class="glass-card rounded-2xl p-8 hover-glow flex flex-col h-full animate-on-scroll relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent-cyan to-accent-blue opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-accent-blue/10 text-accent-blue border border-accent-blue/20">Tableau</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-orange-500/10 text-orange-400 border border-orange-500/20">BI</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">KPIs</span>
+                        </div>
+                        <span class="text-xs font-medium text-text-muted whitespace-nowrap ml-4">March 2026</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-heading font-bold mb-3">Amazon India Sales Dashboard</h3>
+                    <p class="text-text-secondary mb-6 line-clamp-3">End-to-end Tableau dashboard for Amazon India sales data — revenue trends, logistics efficiency, and geographic performance across 7K+ SKUs.</p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-6 text-sm font-semibold text-text-primary">
+                        <div class="flex flex-col">
+                            <span class="text-accent-cyan text-lg">₹78M+</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Revenue</span>
+                        </div>
+                        <div class="flex flex-col border-l border-border pl-4">
+                            <span class="text-accent-cyan text-lg">116K+</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Orders</span>
+                        </div>
+                        <div class="flex flex-col border-l border-border pl-4">
+                            <span class="text-accent-cyan text-lg">7K+</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">SKUs</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-2 text-sm text-text-secondary mb-8 flex-grow">
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Analysed weekly sales trends, category performance, and geographic distribution</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Evaluated logistics efficiency via shipping status and return rate tracking</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Delivered map-based regional visualisations and KPI summary tiles</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="https://github.com/TathagatHarsh/amazon-india-dashboard" target="_blank" class="mt-auto inline-flex items-center space-x-2 text-sm font-medium text-text-primary hover:text-accent-cyan transition-colors">
+                        <span>View on GitHub</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Project Card 4 -->
+                <div class="glass-card rounded-2xl p-8 hover-glow flex flex-col h-full animate-on-scroll relative overflow-hidden group" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-teal-500 opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Google Sheets</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-teal-500/10 text-teal-400 border border-teal-500/20">Dashboard</span>
+                            <span class="px-2 py-1 text-xs font-mono rounded bg-accent-purple/10 text-accent-purple border border-accent-purple/20">Stats</span>
+                        </div>
+                        <span class="text-xs font-medium text-text-muted whitespace-nowrap ml-4">February 2026</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-heading font-bold mb-3">Road Accident Analytics</h3>
+                    <p class="text-text-secondary mb-6 line-clamp-3">Cleaned and analysed ~10,000 UK road accident records to identify infrastructure risk patterns — delivering a decision-support dashboard for road safety planning.</p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-6 text-sm font-semibold text-text-primary">
+                        <div class="flex flex-col">
+                            <span class="text-emerald-400 text-lg">9,953</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Records</span>
+                        </div>
+                        <div class="flex flex-col border-l border-border pl-4">
+                            <span class="text-emerald-400 text-lg">~73%</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Single-lane Cas.</span>
+                        </div>
+                        <div class="flex flex-col border-l border-border pl-4">
+                            <span class="text-emerald-400 text-lg">1.16×</span>
+                            <span class="text-xs text-text-muted font-normal uppercase tracking-wider">Rural Severity</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-2 text-sm text-text-secondary mb-8 flex-grow">
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Processed records using Google Sheets: deduplication, standardisation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Discovered peak risk: October–November under low-light conditions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 mr-2 mt-1 text-accent-blue shrink-0"></i>
+                            <span>Built interactive pivot-table dashboard with dynamic slicers</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="https://github.com/aadit-vachher/section-c_g-11_travel-and-infrastructure" target="_blank" class="mt-auto inline-flex items-center space-x-2 text-sm font-medium text-text-primary hover:text-emerald-400 transition-colors">
+                        <span>View on GitHub</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SKILLS SECTION -->
+    <section id="skills" class="py-24 px-6 md:px-12 bg-secondary">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16 text-center animate-on-scroll">
+                <h2 class="text-4xl font-heading font-bold mb-4">My Technical Arsenal</h2>
+                <div class="h-1 w-20 bg-accent-blue mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+                <!-- Left: Terminal Style Categories -->
+                <div class="glass-card rounded-xl p-6 md:p-8 font-mono text-sm border-l-4 border-l-accent-cyan shadow-xl animate-on-scroll">
+                    <div class="flex space-x-2 mb-6">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    
+                    <div class="space-y-6 text-text-secondary">
+                        <div>
+                            <span class="text-accent-cyan font-bold block mb-1">Analytics & Visualisation</span>
+                            <span class="text-text-primary">→ Tableau, Google Sheets, Matplotlib, Seaborn</span>
+                        </div>
+                        <div>
+                            <span class="text-accent-blue font-bold block mb-1">Data Processing</span>
+                            <span class="text-text-primary">→ Python (pandas, NumPy, SciPy), SQL, PostgreSQL, MySQL</span>
+                        </div>
+                        <div>
+                            <span class="text-accent-purple font-bold block mb-1">Statistical Methods</span>
+                            <span class="text-text-primary">→ Welch t-test, ANOVA, Mann-Whitney U, Kruskal-Wallis</span><br>
+                            <span class="text-text-primary">→ KPI modelling, feature engineering, hypothesis testing</span>
+                        </div>
+                        <div>
+                            <span class="text-green-400 font-bold block mb-1">Machine Learning</span>
+                            <span class="text-text-primary">→ Supervised/unsupervised fundamentals</span><br>
+                            <span class="text-text-primary">→ Composite scoring models, LLM/AI integration</span>
+                        </div>
+                        <div>
+                            <span class="text-yellow-400 font-bold block mb-1">Full-Stack Development</span>
+                            <span class="text-text-primary">→ JavaScript, React, Node.js, MongoDB</span><br>
+                            <span class="text-text-primary">→ REST APIs, Prisma ORM, HTML/CSS, Tailwind CSS</span>
+                        </div>
+                        <div>
+                            <span class="text-pink-400 font-bold block mb-1">Design & Prototyping</span>
+                            <span class="text-text-primary">→ Figma, UI/UX design principles</span>
+                        </div>
+                        <div>
+                            <span class="text-text-muted font-bold block mb-1">Other</span>
+                            <span class="text-text-primary">→ Git, DSA (100+ problems), Agile</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Proficiency Bars -->
+                <div class="flex flex-col justify-center space-y-8 animate-on-scroll">
+                    
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-text-primary">Tableau</span>
+                            <span class="font-mono text-accent-blue">90%</span>
+                        </div>
+                        <div class="h-2 w-full bg-primary rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-accent-blue to-accent-cyan rounded-full skill-bar-fill" data-width="90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-text-primary">Python / pandas</span>
+                            <span class="font-mono text-green-400">85%</span>
+                        </div>
+                        <div class="h-2 w-full bg-primary rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-green-500 to-emerald-400 rounded-full skill-bar-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-text-primary">SQL</span>
+                            <span class="font-mono text-accent-purple">80%</span>
+                        </div>
+                        <div class="h-2 w-full bg-primary rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-accent-purple to-pink-500 rounded-full skill-bar-fill" data-width="80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-text-primary">Statistical Analysis</span>
+                            <span class="font-mono text-yellow-400">75%</span>
+                        </div>
+                        <div class="h-2 w-full bg-primary rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-yellow-500 to-orange-400 rounded-full skill-bar-fill" data-width="75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-text-primary">Figma / UI Design</span>
+                            <span class="font-mono text-pink-400">75%</span>
+                        </div>
+                        <div class="h-2 w-full bg-primary rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-pink-500 to-rose-400 rounded-full skill-bar-fill" data-width="75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-text-primary">React / Node.js</span>
+                            <span class="font-mono text-accent-cyan">70%</span>
+                        </div>
+                        <div class="h-2 w-full bg-primary rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-accent-cyan to-blue-400 rounded-full skill-bar-fill" data-width="70%"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Bottom Tech Pills Cloud -->
+            <div class="mt-16 flex flex-wrap justify-center gap-3 animate-on-scroll">
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-accent-blue hover:border-accent-blue/50 transition-colors cursor-default">Tableau</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-green-400 hover:border-green-400/50 transition-colors cursor-default">Python</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-accent-cyan hover:border-accent-cyan/50 transition-colors cursor-default">React</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-yellow-400 hover:border-yellow-400/50 transition-colors cursor-default">SQL</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-accent-purple hover:border-accent-purple/50 transition-colors cursor-default">pandas</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-pink-400 hover:border-pink-400/50 transition-colors cursor-default">Figma</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-green-500 hover:border-green-500/50 transition-colors cursor-default">Node.js</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-accent-blue hover:border-accent-blue/50 transition-colors cursor-default">Statistics</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-emerald-400 hover:border-emerald-400/50 transition-colors cursor-default">MongoDB</span>
+                <span class="px-4 py-2 rounded-full glass-card text-sm text-text-secondary hover:text-accent-cyan hover:border-accent-cyan/50 transition-colors cursor-default">Tailwind CSS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. EXPERIENCE / TIMELINE SECTION -->
+    <section id="experience" class="py-24 px-6 md:px-12 bg-primary">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-16 text-center animate-on-scroll">
+                <h2 class="text-4xl font-heading font-bold mb-4">My Journey</h2>
+                <div class="h-1 w-20 bg-accent-purple mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="relative timeline-line space-y-12 pb-10">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative flex md:justify-between items-center w-full animate-on-scroll">
+                    <!-- Left side (Empty on desktop for alternating layout) -->
+                    <div class="hidden md:block w-5/12"></div>
+                    
+                    <!-- Center Dot -->
+                    <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-accent-blue border-4 border-primary z-10 box-content shadow-[0_0_10px_rgba(26,86,160,0.8)]"></div>
+                    
+                    <!-- Right Card -->
+                    <div class="w-full pl-12 md:pl-0 md:w-5/12 text-left">
+                        <div class="glass-card p-6 rounded-xl hover-glow relative overflow-hidden group">
+                            <div class="absolute inset-y-0 left-0 w-1 bg-accent-blue"></div>
+                            <span class="inline-block px-3 py-1 bg-secondary rounded-md text-xs font-mono text-accent-cyan mb-3 border border-border">2026 — April</span>
+                            <h3 class="text-lg font-bold text-text-primary mb-1">The Unplanned Basket — DVA Capstone</h3>
+                            <p class="text-xs text-text-muted font-mono mb-3">Python · Tableau · Statistical Analysis</p>
+                            <p class="text-sm text-text-secondary">Largest project: 13K+ SKUs, 10 cities, impulse scoring model.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative flex md:justify-between items-center w-full animate-on-scroll">
+                    <!-- Left Card -->
+                    <div class="w-full pl-12 md:pl-0 md:w-5/12 md:text-right md:pr-8">
+                        <div class="glass-card p-6 rounded-xl hover-glow relative overflow-hidden group md:text-right text-left">
+                            <div class="absolute inset-y-0 right-0 w-1 bg-accent-purple hidden md:block"></div>
+                            <div class="absolute inset-y-0 left-0 w-1 bg-accent-purple md:hidden"></div>
+                            <span class="inline-block px-3 py-1 bg-secondary rounded-md text-xs font-mono text-accent-purple mb-3 border border-border">2026 — April</span>
+                            <h3 class="text-lg font-bold text-text-primary mb-1">Netflix Content Analytics Dashboard</h3>
+                            <p class="text-xs text-text-muted font-mono mb-3">Tableau · EDA</p>
+                            <p class="text-sm text-text-secondary">Interactive dashboards for global dataset and multi-genre analysis.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Center Dot -->
+                    <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-accent-purple border-4 border-primary z-10 box-content shadow-[0_0_10px_rgba(124,58,237,0.8)]"></div>
+                    
+                    <!-- Right side -->
+                    <div class="hidden md:block w-5/12"></div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative flex md:justify-between items-center w-full animate-on-scroll">
+                    <div class="hidden md:block w-5/12"></div>
+                    
+                    <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-accent-cyan border-4 border-primary z-10 box-content shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
+                    
+                    <div class="w-full pl-12 md:pl-0 md:w-5/12 text-left">
+                        <div class="glass-card p-6 rounded-xl hover-glow relative overflow-hidden group">
+                            <div class="absolute inset-y-0 left-0 w-1 bg-accent-cyan"></div>
+                            <span class="inline-block px-3 py-1 bg-secondary rounded-md text-xs font-mono text-accent-cyan mb-3 border border-border">2026 — March</span>
+                            <h3 class="text-lg font-bold text-text-primary mb-1">Amazon India Sales Dashboard</h3>
+                            <p class="text-xs text-text-muted font-mono mb-3">Tableau · Business Intelligence</p>
+                            <p class="text-sm text-text-secondary">KPI tracking and regional analysis for ₹78M+ in revenue data.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative flex md:justify-between items-center w-full animate-on-scroll">
+                    <div class="w-full pl-12 md:pl-0 md:w-5/12 md:text-right md:pr-8">
+                        <div class="glass-card p-6 rounded-xl hover-glow relative overflow-hidden group md:text-right text-left">
+                            <div class="absolute inset-y-0 right-0 w-1 bg-emerald-400 hidden md:block"></div>
+                            <div class="absolute inset-y-0 left-0 w-1 bg-emerald-400 md:hidden"></div>
+                            <span class="inline-block px-3 py-1 bg-secondary rounded-md text-xs font-mono text-emerald-400 mb-3 border border-border">2026 — February</span>
+                            <h3 class="text-lg font-bold text-text-primary mb-1">Road Accident Analytics Dashboard</h3>
+                            <p class="text-xs text-text-muted font-mono mb-3">Google Sheets · Infrastructure Risk</p>
+                            <p class="text-sm text-text-secondary">Cleaned and analysed ~10,000 UK road accident records.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-emerald-400 border-4 border-primary z-10 box-content shadow-[0_0_10px_rgba(52,211,153,0.8)]"></div>
+                    
+                    <div class="hidden md:block w-5/12"></div>
+                </div>
+                
+                <!-- Timeline Item 5 -->
+                <div class="relative flex md:justify-between items-center w-full animate-on-scroll">
+                    <div class="hidden md:block w-5/12"></div>
+                    
+                    <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-pink-400 border-4 border-primary z-10 box-content shadow-[0_0_10px_rgba(244,114,182,0.8)]"></div>
+                    
+                    <div class="w-full pl-12 md:pl-0 md:w-5/12 text-left">
+                        <div class="glass-card p-6 rounded-xl hover-glow relative overflow-hidden group">
+                            <div class="absolute inset-y-0 left-0 w-1 bg-pink-400"></div>
+                            <span class="inline-block px-3 py-1 bg-secondary rounded-md text-xs font-mono text-pink-400 mb-3 border border-border">2026 — February</span>
+                            <h3 class="text-lg font-bold text-text-primary mb-1">Visual Vortex 2.0 — GDG Rishihood</h3>
+                            <p class="text-xs text-text-muted font-mono mb-3">Design-led Hackathon</p>
+                            <p class="text-sm text-text-secondary">Designed an "Order Confidence" system to improve post-purchase trust.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 6 -->
+                <div class="relative flex md:justify-between items-center w-full animate-on-scroll">
+                    <div class="w-full pl-12 md:pl-0 md:w-5/12 md:text-right md:pr-8">
+                        <div class="glass-card p-6 rounded-xl hover-glow relative overflow-hidden group md:text-right text-left border-yellow-500/30">
+                            <div class="absolute inset-y-0 right-0 w-1 bg-yellow-400 hidden md:block"></div>
+                            <div class="absolute inset-y-0 left-0 w-1 bg-yellow-400 md:hidden"></div>
+                            <span class="inline-block px-3 py-1 bg-yellow-400/10 rounded-md text-xs font-mono text-yellow-400 mb-3 border border-yellow-400/30">🏆 2025 — July</span>
+                            <h3 class="text-lg font-bold text-text-primary mb-1">Finalist — Google Cloud Agentic AI Day</h3>
+                            <p class="text-xs text-text-muted font-mono mb-3">30-hour Hackathon · Team of 6</p>
+                            <p class="text-sm text-text-secondary">Built "Raseed" — an AI-powered personal finance assistant.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-yellow-400 border-4 border-primary z-10 box-content shadow-[0_0_10px_rgba(250,204,21,0.8)]"></div>
+                    
+                    <div class="hidden md:block w-5/12"></div>
+                </div>
+
+                <!-- Timeline Item 7 -->
+                <div class="relative flex md:justify-between items-center w-full animate-on-scroll">
+                    <div class="hidden md:block w-5/12"></div>
+                    
+                    <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-border border-4 border-primary z-10 box-content"></div>
+                    
+                    <div class="w-full pl-12 md:pl-0 md:w-5/12 text-left">
+                        <div class="glass-card p-6 rounded-xl relative overflow-hidden">
+                            <div class="absolute inset-y-0 left-0 w-1 bg-border"></div>
+                            <span class="inline-block px-3 py-1 bg-secondary rounded-md text-xs font-mono text-text-muted mb-3 border border-border">2024 — August</span>
+                            <h3 class="text-lg font-bold text-text-primary mb-1">Started B.Tech in Artificial Intelligence</h3>
+                            <p class="text-sm text-text-secondary">Newton School of Technology, Rishihood University.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ACHIEVEMENTS SECTION -->
+    <section id="achievements" class="py-24 px-6 md:px-12 bg-secondary relative overflow-hidden">
+        <!-- Background subtle gradient -->
+        <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-b from-transparent to-primary/30 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="mb-16 text-center animate-on-scroll">
+                <h2 class="text-4xl font-heading font-bold mb-4">Recognition & Milestones</h2>
+                <p class="text-xl text-text-secondary">Highlights from hackathons and competitive problem solving.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Achievement Card 1 -->
+                <div class="glass-card rounded-2xl p-8 hover-glow relative overflow-hidden animate-on-scroll border-t-2 border-t-[#4285F4]">
+                    <!-- Google colored background hint -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#4285F4]/20 to-transparent rounded-bl-full pointer-events-none"></div>
+                    
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-[#4285F4]/10 flex items-center justify-center text-[#4285F4]">
+                            <i data-lucide="trophy" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-[#4285F4] uppercase tracking-wider block">🏆 Finalist</span>
+                            <span class="text-sm text-text-muted">July 2025</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-heading font-bold mb-2">Google Cloud Agentic AI Day 2025</h3>
+                    <p class="text-sm text-text-secondary mb-6 font-mono">Organiser: Google Cloud & Hack2Skill · 30-hour hackathon</p>
+                    
+                    <p class="text-text-secondary mb-6 line-clamp-3">
+                        Selected from nationwide applicants. Built "Raseed" — an AI-powered personal finance assistant — with a team of 6 under strict time constraints.
+                    </p>
+                </div>
+
+                <!-- Achievement Card 2 -->
+                <div class="glass-card rounded-2xl p-8 hover-glow relative overflow-hidden animate-on-scroll border-t-2 border-t-pink-500">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-pink-500/20 to-transparent rounded-bl-full pointer-events-none"></div>
+                    
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400">
+                            <i data-lucide="palette" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-pink-400 uppercase tracking-wider block">🎨 Participant</span>
+                            <span class="text-sm text-text-muted">February 2026</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-heading font-bold mb-2">Visual Vortex 2.0</h3>
+                    <p class="text-sm text-text-secondary mb-6 font-mono">Organiser: GDG Rishihood · Design-led hackathon</p>
+                    
+                    <p class="text-text-secondary mb-6 line-clamp-3">
+                        Solved real-world e-commerce UX challenges. Designed an "Order Confidence" system to improve post-purchase trust and reduce customer anxiety.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stats Ticker -->
+            <div class="glass-card rounded-xl p-6 border border-border animate-on-scroll">
+                <div class="flex flex-wrap justify-center divide-x-0 md:divide-x divide-border gap-y-4">
+                    <div class="px-6 text-center w-1/2 md:w-auto">
+                        <span class="text-3xl font-heading font-bold text-text-primary block mb-1">2</span>
+                        <span class="text-xs text-text-muted uppercase tracking-wider">Hackathons Competed</span>
+                    </div>
+                    <div class="px-6 text-center w-1/2 md:w-auto">
+                        <span class="text-3xl font-heading font-bold text-accent-cyan block mb-1">1</span>
+                        <span class="text-xs text-text-muted uppercase tracking-wider">Finalist Position</span>
+                    </div>
+                    <div class="px-6 text-center w-1/2 md:w-auto">
+                        <span class="text-3xl font-heading font-bold text-text-primary block mb-1">6</span>
+                        <span class="text-xs text-text-muted uppercase tracking-wider">Team Collaborations</span>
+                    </div>
+                    <div class="px-6 text-center w-1/2 md:w-auto">
+                        <span class="text-3xl font-heading font-bold text-accent-blue block mb-1">4</span>
+                        <span class="text-xs text-text-muted uppercase tracking-wider">Data Projects</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION -->
+    <section id="contact" class="py-24 px-6 md:px-12 bg-primary border-t border-border relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-3xl h-64 bg-accent-blue rounded-full mix-blend-screen filter blur-[150px] opacity-10 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Left: Contact Info -->
+                <div class="animate-on-scroll">
+                    <h2 class="text-4xl md:text-5xl font-heading font-bold mb-6">Let's Build <span class="text-gradient">Something</span></h2>
+                    <p class="text-xl text-text-secondary mb-12">Open to data analyst roles, freelance projects, and collaborations.</p>
+                    
+                    <div class="space-y-8">
+                        <a href="mailto:tathagat.harsh2024@nst.rishihood.edu.in" class="flex items-center space-x-4 text-text-secondary hover:text-accent-cyan transition-colors group">
+                            <div class="w-12 h-12 rounded-full glass-card flex items-center justify-center group-hover:bg-accent-cyan/10 transition-colors">
+                                <i data-lucide="mail" class="w-5 h-5 text-accent-cyan"></i>
+                            </div>
+                            <span class="text-lg">tathagat.harsh2024@nst.rishihood.edu.in</span>
+                        </a>
+                        
+                        <div class="flex items-center space-x-4 text-text-secondary group">
+                            <div class="w-12 h-12 rounded-full glass-card flex items-center justify-center group-hover:bg-accent-blue/10 transition-colors">
+                                <i data-lucide="phone" class="w-5 h-5 text-accent-blue"></i>
+                            </div>
+                            <span class="text-lg">+91 9910212094</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 text-text-secondary group">
+                            <div class="w-12 h-12 rounded-full glass-card flex items-center justify-center group-hover:bg-accent-purple/10 transition-colors">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-accent-purple"></i>
+                            </div>
+                            <span class="text-lg">Sonipat, Haryana, India</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex space-x-4 mt-12">
+                        <a href="https://www.linkedin.com/in/tathagat-harsh/" target="_blank" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-text-secondary hover:text-white hover:border-accent-blue hover:shadow-[0_0_15px_rgba(26,86,160,0.5)] transition-all">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://github.com/TathagatHarsh" target="_blank" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-text-secondary hover:text-white hover:border-accent-cyan hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" target="_blank" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-text-secondary hover:text-white hover:border-yellow-400 hover:shadow-[0_0_15px_rgba(250,204,21,0.5)] transition-all">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right: Contact Form (Static) -->
+                <div class="glass-card rounded-2xl p-8 animate-on-scroll shadow-2xl">
+                    <form class="space-y-6" onsubmit="event.preventDefault();">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="name" class="text-sm font-medium text-text-secondary">Name</label>
+                                <input type="text" id="name" class="w-full bg-secondary/50 border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors" placeholder="John Doe">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="email" class="text-sm font-medium text-text-secondary">Email</label>
+                                <input type="email" id="email" class="w-full bg-secondary/50 border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label for="subject" class="text-sm font-medium text-text-secondary">Subject</label>
+                            <input type="text" id="subject" class="w-full bg-secondary/50 border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors" placeholder="Project Inquiry">
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label for="message" class="text-sm font-medium text-text-secondary">Message</label>
+                            <textarea id="message" rows="4" class="w-full bg-secondary/50 border border-border rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-colors resize-none" placeholder="Hello Tathagat, I'd like to discuss..."></textarea>
+                        </div>
+                        
+                        <button type="button" class="w-full btn-glow bg-accent-blue text-white font-medium py-3 rounded-lg flex items-center justify-center space-x-2">
+                            <span>Send Message</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-primary border-t border-border/50 text-center text-text-muted text-sm">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <p>Designed & built by Tathagat Harsh · 2026</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="https://www.linkedin.com/in/tathagat-harsh/" target="_blank" class="hover:text-text-primary transition-colors">LinkedIn</a>
+                <a href="https://github.com/TathagatHarsh" target="_blank" class="hover:text-text-primary transition-colors">GitHub</a>
+                <a href="#" target="_blank" class="hover:text-text-primary transition-colors">LeetCode</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Typewriter Effect
+        const phrases = [
+            "Data Analyst",
+            "Full-Stack Developer",
+            "AI & LLM Integrator",
+            "Dashboard Builder"
+        ];
+        let currentPhraseIdx = 0;
+        let currentCharIdx = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter');
+        
+        function type() {
+            const currentPhrase = phrases[currentPhraseIdx];
+            
+            if (isDeleting) {
+                typewriterEl.textContent = currentPhrase.substring(0, currentCharIdx - 1);
+                currentCharIdx--;
+            } else {
+                typewriterEl.textContent = currentPhrase.substring(0, currentCharIdx + 1);
+                currentCharIdx++;
+            }
+            
+            let typingSpeed = isDeleting ? 50 : 100;
+            
+            if (!isDeleting && currentCharIdx === currentPhrase.length) {
+                typingSpeed = 2000; // Pause at end of phrase
+                isDeleting = true;
+            } else if (isDeleting && currentCharIdx === 0) {
+                isDeleting = false;
+                currentPhraseIdx = (currentPhraseIdx + 1) % phrases.length;
+                typingSpeed = 500; // Pause before next phrase
+            }
+            
+            setTimeout(type, typingSpeed);
+        }
+        
+        // Start typewriter
+        setTimeout(type, 1000);
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+                navbar.classList.replace('py-4', 'py-3');
+            } else {
+                navbar.classList.remove('scrolled');
+                navbar.classList.replace('py-3', 'py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('translate-x-full');
+            if (isClosed) {
+                mobileMenu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Scroll Animations using Intersection Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    
+                    // Animate skill bars if they exist in the target
+                    if (entry.target.id === 'skills' || entry.target.querySelector('.skill-bar-fill')) {
+                        const bars = document.querySelectorAll('.skill-bar-fill');
+                        bars.forEach(bar => {
+                            const width = bar.getAttribute('data-width');
+                            bar.style.width = width;
+                        });
+                    }
+                    
+                    // Animate counters
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        if (!counter.classList.contains('counted')) {
+                            counter.classList.add('counted');
+                            const target = +counter.getAttribute('data-target');
+                            const suffix = counter.getAttribute('data-suffix') || '';
+                            const duration = 2000;
+                            const increment = target / (duration / 16);
+                            let current = 0;
+                            
+                            const updateCounter = () => {
+                                current += increment;
+                                if (current < target) {
+                                    counter.innerText = Math.ceil(current).toLocaleString() + suffix;
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.innerText = target.toLocaleString() + suffix + (target === 13000 || target === 10000 ? '+' : '');
+                                }
+                            };
+                            updateCounter();
+                        }
+                    });
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll, #skills').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active Nav Link Observer
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
