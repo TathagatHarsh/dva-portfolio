@@ -1192,7 +1192,7 @@
                     }
                     
                     // Animate counters
-                    const counters = entry.target.querySelectorAll('.counter');
+                    const counters = entry.target.classList.contains('counter') ? [entry.target] : entry.target.querySelectorAll('.counter');
                     counters.forEach(counter => {
                         if (!counter.classList.contains('counted')) {
                             counter.classList.add('counted');
@@ -1211,7 +1211,7 @@
                                     counter.innerText = target.toLocaleString() + suffix + (target === 13000 || target === 10000 ? '+' : '');
                                 }
                             };
-                            updateCounter();
+                            setTimeout(updateCounter, 1000);
                         }
                     });
                     
@@ -1220,7 +1220,7 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('.animate-on-scroll, #skills').forEach(el => {
+        document.querySelectorAll('.animate-on-scroll, #skills, .counter').forEach(el => {
             observer.observe(el);
         });
 
